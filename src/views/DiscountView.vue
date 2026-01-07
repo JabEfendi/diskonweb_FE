@@ -47,6 +47,7 @@ const fetchDiscounts = async () => {
 }
 
 const saveDiscount = async (data) => {
+  if (!client) return
   if (selected.value?._id) {
     await client.put(`/${selected.value._id}`, data)
   } else {
@@ -57,6 +58,7 @@ const saveDiscount = async (data) => {
 }
 
 const deleteDiscount = async (id) => {
+  if (!client) return
   await client.delete(`/${id}`)
   fetchDiscounts()
 }

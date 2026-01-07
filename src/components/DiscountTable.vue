@@ -1,23 +1,38 @@
 <template>
-  <v-data-table :items="items" :headers="headers">
-    <template #item.actions="{ item }">
-      <v-btn size="small" @click="$emit('edit', item)">Edit</v-btn>
-      <v-btn size="small" color="red" @click="$emit('delete', item._id)">
-        Hapus
-      </v-btn>
-    </template>
-  </v-data-table>
+  <v-table>
+    <thead>
+      <tr>
+        <th>Nama</th>
+        <th>Diskon (%)</th>
+        <th>Expired</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr v-for="item in items" :key="item._id">
+        <td>{{ item.name }}</td>
+        <td>{{ item.percent }}%</td>
+        <td>{{ item.expired_at }}</td>
+        <td>
+          <v-btn size="small" @click="$emit('edit', item)">Edit</v-btn>
+          <v-btn
+            size="small"
+            color="red"
+            @click="$emit('delete', item._id)"
+          >
+            Hapus
+          </v-btn>
+        </td>
+      </tr>
+    </tbody>
+  </v-table>
 </template>
 
 <script setup>
 defineProps({
-  items: Array
+  items: {
+    type: Array,
+    default: () => []
+  }
 })
-
-const headers = [
-  { title: 'Nama', key: 'name' },
-  { title: 'Diskon (%)', key: 'percent' },
-  { title: 'Expired', key: 'expired_at' },
-  { title: 'Aksi', key: 'actions' }
-]
 </script>
